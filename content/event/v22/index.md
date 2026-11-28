@@ -1,19 +1,17 @@
 ---
 title: 22nd Cambridge Chem&Bio Seminar
-summary: Saturday 28 November 2026, 10 am–2 pm · Sanders Hall, Eddington Postdoc Centre
+summary: Talks by Dr Yuanyuan Wei, Dr Zhen Zhong and keynote speaker Dr Meng Zhu.
 description: Programme for the 22nd Cambridge Chem&Bio Seminar on 28 November 2026, with talks by Dr Yuanyuan Wei, Dr Zhen Zhong and keynote speaker Dr Meng Zhu.
 date: 2026-11-28
+start_time: "10:00"
+end_time: "14:00"
+venue: Sanders Hall (Block E), Eddington Postdoc Centre
+registration_url: https://docs.google.com/forms/d/e/1FAIpQLSdMONMvIw0eIFQMTbizfOLIbNKr_3H8N5lLNVWh3kPcxnwrWg/viewform
 tags:
   - event
 ---
 
 ![Poster for the 22nd Cambridge Chem&Bio Seminar on 28 November 2026](poster.jpg)
-
-## Time and venue
-
-**Saturday 28 November 2026, 10 am–2 pm**
-
-Sanders Hall (Block E), Eddington Postdoc Centre.
 
 ## Speakers
 

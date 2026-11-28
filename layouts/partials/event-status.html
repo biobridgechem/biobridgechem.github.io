@@ -1,0 +1,2 @@
+{{ $labels := dict "open" "Registration open" "closed" "Registration closed" "upcoming" "Upcoming" "live" "In progress" "today" "Today" "past" "Past event" }}
+<span{{ with .class }} class="{{ . }}"{{ end }} data-event-status>{{ index $labels .state }}</span>

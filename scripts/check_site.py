@@ -18,6 +18,7 @@ class Page(HTMLParser):
     def __init__(self, source):
         super().__init__()
         self.links, self.ids, self.errors = [], set(), []
+        self.timed_events = 0
         self.h1 = 0
         self.description = self.canonical = self.title = False
         self.feed(source)
@@ -38,6 +39,18 @@ class Page(HTMLParser):
             self.ids.add(attrs['id'])
         if tag == 'img' and 'alt' not in attrs:
             self.errors.append('Image is missing alt text')
+        if 'zgotmplz' in attrs:
+            self.errors.append('Template generated an invalid HTML attribute')
+        if 'data-event-timing' in attrs:
+            self.timed_events += 1
+            try:
+                start, end, cutoff = (int(attrs[f'data-event-{name}']) for name in ('start', 'end', 'cutoff'))
+                if not cutoff <= start < end:
+                    self.errors.append('Invalid seminar timing order')
+            except (KeyError, TypeError, ValueError):
+                self.errors.append('Missing or invalid seminar timing')
+        if 'data-registration-link' in attrs and 'href' in attrs:
+            self.errors.append('Registration link must start disabled in static HTML')
         for key in ('href', 'src'):
             if attrs.get(key):
                 self.links.append(attrs[key])
@@ -69,6 +82,9 @@ def main():
     for required in ('index.html', 'about/index.html', 'event/index.html', 'partnership/index.html', 'contact/index.html', '404.html'):
         if required not in pages:
             errors.append('Missing required page: ' + required)
+    for name in ('index.html', 'event/index.html', 'contact/index.html'):
+        if name in pages and pages[name].timed_events == 0:
+            errors.append(f'{name}: Missing seminar timing')
     expected_content = {
         'index.html': ('Connecting science.', 'hero-visual'),
         'about/index.html': ('Connected by curiosity', 'Chang Chen', 'Yang Liu'),

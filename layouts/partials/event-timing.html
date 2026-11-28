@@ -1,0 +1,25 @@
+{{ $day := time.AsTime (.Date.Format "2006-01-02") "Europe/London" }}
+{{ $start := $day }}
+{{ $end := $day.AddDate 0 0 1 }}
+{{ $hasStart := isset .Params "start_time" }}
+{{ $hasEnd := isset .Params "end_time" }}
+{{ if ne $hasStart $hasEnd }}{{ errorf "%s: set start_time and end_time together" .Path }}{{ end }}
+{{ $scheduled := and $hasStart $hasEnd }}
+{{ if $scheduled }}
+  {{ $start = time.AsTime (printf "%sT%s:00" ($day.Format "2006-01-02") .Params.start_time) "Europe/London" }}
+  {{ $end = time.AsTime (printf "%sT%s:00" ($day.Format "2006-01-02") .Params.end_time) "Europe/London" }}
+  {{ if not ($end.After $start) }}{{ errorf "%s: end_time must be after start_time" .Path }}{{ end }}
+{{ end }}
+{{ $registration := ne (.Params.registration_url | default "") "" }}
+{{ $cutoff := $start }}
+{{ if $registration }}{{ $cutoff = $day.AddDate 0 0 -1 }}{{ end }}
+{{ $now := now }}
+{{ $state := "past" }}
+{{ if $now.Before $cutoff }}
+  {{ $state = cond $registration "open" "upcoming" }}
+{{ else if $now.Before $start }}
+  {{ $state = "closed" }}
+{{ else if $now.Before $end }}
+  {{ $state = cond $scheduled "live" "today" }}
+{{ end }}
+{{ return (dict "state" $state "start" $start "end" $end "cutoff" $cutoff "scheduled" $scheduled "registration" $registration) }}

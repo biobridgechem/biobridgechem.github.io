@@ -1,0 +1,1 @@
+{{ return (printf "data-event-timing data-event-start=%d data-event-end=%d data-event-cutoff=%d data-event-scheduled=%t data-event-registration=%t" .start.Unix .end.Unix .cutoff.Unix .scheduled .registration | safeHTMLAttr) }}
