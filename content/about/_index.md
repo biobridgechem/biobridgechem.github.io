@@ -9,7 +9,7 @@ team:
   - name: "Wenlong Li"
     role: "Secretary"
     bio: "Postdoctoral Research Associate, CRUK Cambridge Institute"
-    image: "wenlong.png"
+    image: "wenlong.jpg"
   - name: "Yuqiong Zhang"
     role: "Accountant Associate"
     bio: ""
